@@ -1,0 +1,15 @@
+[Unit]
+Description=MHDDoS Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/mhddos-bot
+ExecStart=/usr/bin/python3 /root/mhddos-bot/bot.py
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
